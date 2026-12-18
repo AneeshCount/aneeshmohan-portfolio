@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.jsx';
-import { Arrow, LangSwitch, MotionToggle, Rollup, Wordmark, scrollTo, useActiveSection } from '../ui.jsx';
+import { Arrow, LangSwitch, MotionToggle, Rollup, Wordmark, anchorProps, useActiveSection } from '../ui.jsx';
 import { Lattice } from '../ornament.jsx';
 import { SOCIALS } from '../data.js';
 import { NAV_IDS } from '../config.js';
@@ -42,7 +42,7 @@ export function Nav() {
     return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey); };
   }, [open]);
 
-  const go = (id) => { setOpen(false); scrollTo(id); };
+  const close = () => setOpen(false);
 
   return (
     <>
@@ -63,9 +63,9 @@ export function Nav() {
 
             <div className="hidden md:flex items-center gap-0.5 font-mono text-[11px] uppercase tracking-[0.14em]">
               {NAV_IDS.map((id, i) => (
-                <button
+                <a
                   key={id}
-                  onClick={() => go(id)}
+                  {...anchorProps(id)}
                   aria-current={active === id ? 'true' : undefined}
                   className={`relative px-3 py-2 rounded-full transition-colors duration-300 ${
                     active === id ? 'text-ivory' : 'text-muted hover:text-ivory'
@@ -77,19 +77,19 @@ export function Nav() {
                       active === id ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
-                </button>
+                </a>
               ))}
             </div>
 
             <div className="flex items-center gap-3 sm:gap-4">
               <LangSwitch className="hidden md:flex" />
-              <button
-                onClick={() => scrollTo('contact')}
+              <a
+                {...anchorProps('contact')}
                 className="hidden sm:inline-flex items-center font-mono text-[11px] uppercase tracking-[0.14em] rounded-full px-5 h-10 tactile"
                 style={{ color: 'rgb(var(--btn-fg))', background: 'rgb(var(--btn-bg))' }}
               >
                 {s.cta}
-              </button>
+              </a>
               <button
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
@@ -115,20 +115,20 @@ export function Nav() {
           <div className="shell py-8 flex flex-col min-h-full">
             <div className="flex flex-col">
               {NAV_IDS.map((id, i) => (
-                <button
+                <a
                   key={id}
-                  onClick={() => go(id)}
+                  {...anchorProps(id, close)}
                   className="group flex items-center justify-between border-b border-hair/8 py-4 text-left"
                 >
                   <span className={`font-display text-2xl ${active === id ? 'text-accent' : 'text-ivory'}`}>{s.nav[i]}</span>
                   <Arrow className="w-4 h-4 text-muted/50 group-hover:text-accent transition" />
-                </button>
+                </a>
               ))}
             </div>
 
-            <button onClick={() => go('contact')} className="btn-primary mt-8 w-full">
+            <a {...anchorProps('contact', close)} className="btn-primary mt-8 w-full">
               {s.cta} <Arrow className="w-4 h-4" />
-            </button>
+            </a>
 
             <div className="mt-auto pt-8 flex items-center justify-between">
               <LangSwitch className="text-[11px]" />
@@ -164,23 +164,23 @@ export function Footer() {
             <p className="display-3 mt-7 max-w-md">
               {s.footer.line1}
             </p>
-            <button onClick={() => scrollTo('contact')} className="btn-primary mt-9">
+            <a {...anchorProps('contact')} className="btn-primary mt-9">
               <Rollup>{s.cta}</Rollup> <Arrow className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-8">
             <nav aria-label={s.footer.sections}>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{s.footer.sections}</p>
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-5 space-y-3.5">
                 {NAV_IDS.map((id, i) => (
                   <li key={id}>
-                    <button
-                      onClick={() => scrollTo(id)}
-                      className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted hover:text-ivory transition-colors"
+                    <a
+                      {...anchorProps(id)}
+                      className="tap font-mono text-[11px] uppercase tracking-[0.12em] text-muted hover:text-ivory transition-colors"
                     >
                       <Rollup>{s.nav[i]}</Rollup>
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -188,12 +188,12 @@ export function Footer() {
 
             <nav aria-label={s.footer.elsewhere}>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{s.footer.elsewhere}</p>
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-5 space-y-3.5">
                 {SOCIALS.map((social) => (
                   <li key={social.label}>
                     <a
-                      href={social.href} target="_blank" rel="noreferrer"
-                      className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted hover:text-ivory transition-colors"
+                      href={social.href} target="_blank" rel="noopener noreferrer"
+                      className="tap font-mono text-[11px] uppercase tracking-[0.12em] text-muted hover:text-ivory transition-colors"
                     >
                       <Rollup>{social.label}</Rollup>
                     </a>

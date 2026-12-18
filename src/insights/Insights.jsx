@@ -1,33 +1,33 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useLang } from '../i18n.jsx';
+import { LANG_PATH } from '../config.js';
+import { insightsHref } from '../sections/insights.jsx';
 import { Arrow, LangSwitch, Wordmark, useReveal, useSpotlight } from '../ui.jsx';
 import { ARTICLE_IDS, getArticle, getArticles, uiFor } from './articles.js';
 
 /* ════════════════════════════════════════════════════════════════════════
-   INSIGHTS READER: a hash-routed reader over the article data. The hash is
-   the article id, so /insights/#why-ai-fails is shareable and survives a
-   reload, and an empty hash renders the index. No router dependency.
+   INSIGHTS READER. Every article is a real, prerendered page at
+   /insights/<id>/, and the index lives at /insights/. Links between them are
+   plain links: two articles do not justify a client router, and a full page
+   load is what lets each URL carry its own title, canonical and JSON-LD.
+
+   Old shared links of the form /insights/#why-ai-fails still open the right
+   article, and are rewritten to the clean URL.
    ════════════════════════════════════════════════════════════════════════ */
 
-const homeHref = (lang, hash = '') => `../?lang=${lang}${hash}`;
+/* Home in the reader's language: the prerendered language path. */
+const homeHref = (lang, hash = '') => `${LANG_PATH[lang] ?? '/'}${hash}`;
 
-function currentId() {
-  const id = window.location.hash.slice(1);
-  return ARTICLE_IDS.includes(id) ? id : null;
+/* Exported for tests. Path wins; a legacy #id is honoured as a fallback. */
+export function articleIdFrom(pathname = '', hash = '') {
+  const fromPath = /\/insights\/([\w-]+)\/?$/.exec(pathname)?.[1];
+  if (ARTICLE_IDS.includes(fromPath)) return fromPath;
+  const fromHash = hash.replace(/^#/, '');
+  return ARTICLE_IDS.includes(fromHash) ? fromHash : null;
 }
 
-function useHashRoute() {
-  const [id, setId] = useState(currentId);
-  useEffect(() => {
-    const onHash = () => { setId(currentId()); window.scrollTo({ top: 0, behavior: 'instant' }); };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-  const go = useCallback((next) => {
-    window.location.hash = next ?? '';
-    if (!next) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
-  return [id, go];
+function currentId() {
+  try { return articleIdFrom(window.location.pathname, window.location.hash); } catch { return null; }
 }
 
 /* ── Chrome ─────────────────────────────────────────────────────────────── */
@@ -94,7 +94,7 @@ function Block({ block }) {
   }
 }
 
-function Article({ article, lang, ui, go }) {
+function Article({ article, lang, ui }) {
   const others = getArticles(lang).filter((a) => a.id !== article.id);
 
   /* Keep the tab title and the shared-link description in step with the
@@ -107,16 +107,16 @@ function Article({ article, lang, ui, go }) {
 
   return (
     <article className="shell-narrow section-y">
-      <button onClick={() => go(null)} className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ivory transition">
+      <a href={insightsHref(lang)} className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ivory transition">
         {ui.back}
-      </button>
+      </a>
 
       <div className="mt-10 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]">
         <span className="text-accent">{article.tag}</span>
         <span className="text-hair/25">·</span>
-        <time className="text-muted/60" dateTime={article.date}>{article.date}</time>
+        <time className="text-muted" dateTime={article.date}>{article.date}</time>
         <span className="text-hair/25">·</span>
-        <span className="text-muted/60">{article.readMins} {ui.minRead}</span>
+        <span className="text-muted">{article.readMins} {ui.minRead}</span>
       </div>
 
       <h1 className="mt-6 font-display text-[2.25rem] sm:text-[3.25rem] leading-[1.08] tracking-tight text-ivory">{article.title}</h1>
@@ -131,14 +131,14 @@ function Article({ article, lang, ui, go }) {
 
       {others.length > 0 && (
         <div className="mt-16 pt-10 border-t border-hair/8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted/60">{ui.next}</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{ui.next}</p>
           <div className="mt-5 grid gap-5">
             {others.map((a) => (
-              <button key={a.id} onClick={() => go(a.id)} className="surface spot p-6 text-left hover:border-accent/40 transition-colors">
+              <a key={a.id} href={insightsHref(lang, a.id)} className="block surface spot p-6 text-left hover:border-accent/40 transition-colors">
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">{a.tag}</span>
                 <h3 className="mt-3 font-display text-xl text-ivory leading-snug">{a.title}</h3>
                 <p className="mt-2.5 text-[14px] text-muted leading-relaxed">{a.deck}</p>
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -148,7 +148,7 @@ function Article({ article, lang, ui, go }) {
 }
 
 /* ── Index ──────────────────────────────────────────────────────────────── */
-function Index({ lang, ui, go }) {
+function Index({ lang, ui }) {
   const ref = useReveal();
   return (
     <div ref={ref} className="shell-narrow section-y">
@@ -163,20 +163,20 @@ function Index({ lang, ui, go }) {
 
       <div className="mt-14 grid gap-6">
         {getArticles(lang).map((a) => (
-          <button key={a.id} onClick={() => go(a.id)} className="reveal surface spot p-7 sm:p-8 text-left hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300">
+          <a key={a.id} href={insightsHref(lang, a.id)} className="reveal block surface spot p-7 sm:p-8 text-left hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300">
             <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]">
               <span className="text-accent">{a.tag}</span>
               <span className="text-hair/25">·</span>
-              <time className="text-muted/60" dateTime={a.date}>{a.date}</time>
+              <time className="text-muted" dateTime={a.date}>{a.date}</time>
               <span className="text-hair/25">·</span>
-              <span className="text-muted/60">{a.readMins} {ui.minRead}</span>
+              <span className="text-muted">{a.readMins} {ui.minRead}</span>
             </div>
             <h2 className="mt-5 font-display text-2xl sm:text-3xl text-ivory leading-snug">{a.title}</h2>
             <p className="mt-4 text-[15px] text-muted leading-relaxed">{a.deck}</p>
             <span className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
               {ui.read} <Arrow className="w-3.5 h-3.5" />
             </span>
-          </button>
+          </a>
         ))}
       </div>
 
@@ -187,8 +187,15 @@ function Index({ lang, ui, go }) {
 
 export default function Insights() {
   const { lang } = useLang();
-  const [id, go] = useHashRoute();
+  const id = currentId();
   useSpotlight();
+
+  /* Rewrite a legacy /insights/#id link to the article's real URL. */
+  useEffect(() => {
+    if (id && window.location.hash === `#${id}`) {
+      try { history.replaceState(null, '', insightsHref(lang, id)); } catch { /* sandboxed */ }
+    }
+  }, [id, lang]);
   const ui = uiFor(lang);
   const article = id ? getArticle(lang, id) : null;
 
@@ -197,11 +204,11 @@ export default function Insights() {
       <Header lang={lang} />
       <main>
         {article
-          ? <Article article={article} lang={lang} ui={ui} go={go} />
-          : <Index lang={lang} ui={ui} go={go} />}
+          ? <Article article={article} lang={lang} ui={ui} />
+          : <Index lang={lang} ui={ui} />}
       </main>
       <footer className="border-t border-hair/8">
-        <div className="shell-narrow py-10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted/70">
+        <div className="shell-narrow py-10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           <a href={homeHref(lang)} className="text-ivory text-sm normal-case"><Wordmark /></a>
           <span>© {new Date().getFullYear()} a-niche</span>
         </div>

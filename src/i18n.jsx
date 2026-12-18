@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { LANG_KEY } from './config.js';
+import { LANG_KEY, langFromPath } from './config.js';
 
 /* ════════════════════════════════════════════════════════════════════════
    I18N: all page copy in EN (primary), DE, ES, FR. The interactive demo
@@ -662,6 +662,10 @@ const Ctx = createContext(null);
 
 function initialLang() {
   try {
+    /* A prerendered language path (/de/, /es/, /fr/) is the strongest
+       signal: it is what the server rendered, so hydration must agree. */
+    const fromPath = langFromPath(window.location.pathname);
+    if (fromPath) return fromPath;
     const fromUrl = new URLSearchParams(window.location.search).get('lang')?.toUpperCase();
     if (LANGS.includes(fromUrl)) return fromUrl;
   } catch { /* no-op */ }
@@ -672,8 +676,11 @@ function initialLang() {
   return 'EN';
 }
 
-export function LangProvider({ children }) {
-  const [lang, setLangState] = useState(initialLang);
+export { initialLang };
+
+/* `initial` is for the build-time prerender, which has no URL to read. */
+export function LangProvider({ children, initial }) {
+  const [lang, setLangState] = useState(() => initial ?? initialLang());
   useEffect(() => {
     document.documentElement.lang = lang.toLowerCase();
     try { localStorage.setItem(LANG_KEY, lang); } catch { /* private mode */ }

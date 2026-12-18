@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import Insights from '../src/insights/Insights.jsx';
+import Insights, { articleIdFrom } from '../src/insights/Insights.jsx';
 import { LangProvider } from '../src/i18n.jsx';
 import { ARTICLE_IDS, getArticle } from '../src/insights/articles.js';
 
-/* The reader has no router: the URL hash is the route. That makes deep links
-   shareable and free, and it makes the failure mode "a shared link opens the
-   wrong page", which is exactly what these tests pin down. */
+/* The reader has no router: each article is its own prerendered URL
+   (/insights/<id>/), and legacy /insights/#<id> links still resolve. The
+   failure mode is "a shared link opens the wrong page", which is exactly
+   what these tests pin down. */
 
 const mount = () => render(<LangProvider><Insights /></LangProvider>);
 
@@ -32,11 +32,16 @@ describe('insights reader', () => {
     expect(screen.getByText(getArticle('EN', ARTICLE_IDS[1]).title)).toBeInTheDocument();
   });
 
-  it('sets the hash when an article is opened, so the URL stays shareable', async () => {
-    const user = userEvent.setup();
+  it('links every article to its own crawlable URL', () => {
     mount();
-    await user.click(screen.getByText(getArticle('EN', ARTICLE_IDS[0]).title));
-    await waitFor(() => expect(window.location.hash).toBe(`#${ARTICLE_IDS[0]}`));
+    const link = screen.getByText(getArticle('EN', ARTICLE_IDS[0]).title).closest('a');
+    expect(link).toHaveAttribute('href', `/insights/${ARTICLE_IDS[0]}/`);
+  });
+
+  it('resolves the article from the path first, then a legacy hash', () => {
+    expect(articleIdFrom(`/insights/${ARTICLE_IDS[1]}/`, '')).toBe(ARTICLE_IDS[1]);
+    expect(articleIdFrom('/insights/', `#${ARTICLE_IDS[0]}`)).toBe(ARTICLE_IDS[0]);
+    expect(articleIdFrom('/insights/nope/', '')).toBeNull();
   });
 
   it('titles the tab after the article being read', async () => {

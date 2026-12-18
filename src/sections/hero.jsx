@@ -1,5 +1,5 @@
 import { useLang } from '../i18n.jsx';
-import { Arrow, scrollTo, useMotion, useReveal } from '../ui.jsx';
+import { Arrow, anchorProps, scrollTo, useMotion, useReveal } from '../ui.jsx';
 import { Aperture, Lattice } from '../ornament.jsx';
 import { ParticleField } from '../interactive.jsx';
 import { METRICS } from '../data.js';
@@ -52,12 +52,12 @@ export function Hero() {
         </p>
 
         <div style={{ animation: 'fadeUp 1s .4s both' }} className="mt-11 flex flex-col sm:flex-row sm:justify-center items-stretch sm:items-center gap-4">
-          <button onClick={() => scrollTo('contact')} className="btn-primary">
+          <a {...anchorProps('contact')} className="btn-primary">
             {s.cta} <Arrow className="w-4 h-4" />
-          </button>
-          <button onClick={() => scrollTo('work')} className="btn-ghost group">
+          </a>
+          <a {...anchorProps('work')} className="btn-ghost group">
             {s.hero.view} <Arrow className="w-4 h-4 group-hover:translate-x-1 transition" />
-          </button>
+          </a>
         </div>
 
         <div style={{ animation: 'fadeUp 1s .5s both' }} className="mt-10 flex flex-col items-center gap-5">

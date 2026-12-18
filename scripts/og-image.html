@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Source for public/og-image.png (1200x630, the LinkedIn/WhatsApp/X link
+     preview). Regenerate after a brand change with:
+       npm run og
+     Uses the same fonts and tokens as the site: indigo-black canvas,
+     marigold accent, Bodoni display, JetBrains captions. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Bodoni; src: url(../node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-500-normal.woff2); }
+@font-face { font-family: Bodoni; font-style: italic; src: url(../node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-500-italic.woff2); }
+@font-face { font-family: Mono; src: url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2); }
+@font-face { font-family: Inter; src: url(../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2); }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 10%, rgb(165 180 252 / .16), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 10% 100%, rgb(240 161 75 / .14), transparent 70%),
+    #0B0E1A;
+  color: #EDEAF6; font-family: Inter, sans-serif; padding: 72px 84px; position: relative;
+}
+.grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgb(237 234 246 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(237 234 246 / .045) 1px, transparent 1px);
+  background-size: 48px 48px; mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%); }
+.top { display: flex; align-items: center; justify-content: space-between; position: relative; }
+.mark { display: flex; align-items: center; gap: 16px; font-family: Bodoni; font-size: 40px; letter-spacing: -.01em; }
+.mark b { color: #F0A14B; font-weight: 500; }
+.pill { font-family: Mono; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: #A7A3BC;
+  border: 1px solid rgb(237 234 246 / .14); border-radius: 999px; padding: 12px 22px; display: flex; gap: 12px; align-items: center; }
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: #F0A14B; display: block; }
+h1 { position: relative; font-family: Bodoni; font-weight: 500; font-size: 94px; line-height: 1.02; letter-spacing: -.028em; margin-top: 74px; }
+h1 em { background: linear-gradient(100deg, #F0A14B 0%, #F6C99B 45%, #A5B4FC 100%); -webkit-background-clip: text; color: transparent; }
+.foot { position: absolute; left: 84px; right: 84px; bottom: 64px; display: flex; justify-content: space-between; align-items: center;
+  font-family: Mono; font-size: 17px; letter-spacing: .18em; text-transform: uppercase; color: #A5B4FC; }
+.foot span:last-child { color: #A7A3BC; }
+</style></head><body>
+<div class="grid"></div>
+<div class="top">
+  <div class="mark">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M6.5 19V11.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 5.5 5.5V19" stroke="#EDEAF6" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12.5" r="1.6" fill="#F0A14B"/></svg>
+    <span>a<b>-</b>niche</span>
+  </div>
+  <div class="pill"><i></i>Accepting new projects</div>
+</div>
+<h1>Fast, intelligent<br>software, built to <em>ship.</em></h1>
+<div class="foot"><span>Voice agents · AI agents · Full-stack</span><span>a-niche.com</span></div>
+</body></html>

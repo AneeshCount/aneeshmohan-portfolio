@@ -2,9 +2,11 @@ import { useLang } from '../i18n.jsx';
 import { Arrow, useReveal } from '../ui.jsx';
 import { getPreviews, uiFor } from '../insights/meta.js';
 
-/* Carries the reader's language across to the /insights entry, which boots
-   its own LangProvider and reads ?lang= before falling back to localStorage. */
-export const insightsHref = (lang, id) => `insights/?lang=${lang}${id ? `#${id}` : ''}`;
+/* Each article has its own prerendered URL (/insights/<id>/), which is what
+   search engines index; a #fragment is invisible to them. The reader's
+   language rides along as ?lang= for anything but English. */
+export const insightsHref = (lang, id) =>
+  `/insights/${id ? `${id}/` : ''}${lang && lang !== 'EN' ? `?lang=${lang}` : ''}`;
 
 export function InsightsTeaser() {
   const { lang } = useLang();
@@ -44,7 +46,7 @@ export function InsightsTeaser() {
 
         <a
           href={insightsHref(lang)}
-          className="reveal mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-gold/80 hover:text-gold transition"
+          className="tap reveal mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-gold hover:text-ivory transition"
         >
           {ui.homeCta}
         </a>

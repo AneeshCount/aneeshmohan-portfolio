@@ -2,10 +2,11 @@ import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Relative base: works on a github.io project subpath now, and at the aneeshmohan.com
-// root once the custom domain is attached.
+// Served from the root of a-niche.com. An absolute base is what lets the
+// prerendered /de/, /es/, /fr/ and /insights/<id>/ pages share one set of
+// assets without rewriting paths per directory depth.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
   build: {
     target: 'es2018',

@@ -26,7 +26,7 @@ function Detail({ project, tr, index, total, s }) {
         {project.link && (
           <a
             href={project.link} target="_blank" rel="noreferrer"
-            className="text-muted hover:text-accent transition inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider"
+            className="tap text-muted hover:text-accent transition inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider"
           >
             {tr.label} <Arrow className="w-3.5 h-3.5" />
           </a>
@@ -115,7 +115,7 @@ export function Work() {
           <button
             onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold hover:text-accent transition tactile"
+            className="tap inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold hover:text-accent transition tactile"
           >
             <span className={`inline-block transition-transform duration-300 ${showAll ? 'rotate-45' : ''}`}>+</span>
             {showAll ? s.work.showLess : `${s.work.showAll} (${PROJECTS.length})`}

@@ -89,7 +89,7 @@ export function Contact() {
         <div className="mt-9 charge-track max-w-[14rem] mx-auto" />
         <div className="mt-7 flex flex-wrap justify-center gap-x-10 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em]">
           {SOCIALS.map((social) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noreferrer" className="text-muted hover:text-ivory transition">{social.label}</a>
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="tap text-muted hover:text-ivory transition">{social.label}</a>
           ))}
         </div>
       </div>

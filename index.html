@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- The homepage now opens light: the browser chrome should match the
-         saffron at the very top of the page, not the dark half further down. -->
-    <meta name="theme-color" content="#E8833A" />
+    <meta name="theme-color" content="#0B0E1A" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
 
     <!-- Consent Mode v2 defaults: analytics stays denied until the visitor
          accepts the cookie banner (src/consent.jsx). Must run before GTM loads. -->
@@ -33,9 +35,9 @@
     </script>
     <!-- End Google Tag Manager -->
 
+    <!-- seo:start (rewritten per page by scripts/prerender.mjs) -->
     <title>a-niche · Voice AI Agents Studio & Agentic AI Development</title>
     <meta name="description" content="a-niche is a senior-led voice AI agents studio and agentic AI development team. We build voice agents, AI workforces, and secure web and mobile products from idea to production, for clients worldwide." />
-    <meta name="keywords" content="voice AI agents studio, agentic AI development, AI agents for business, voice agent development, AI workforce automation" />
 
     <link rel="canonical" href="https://a-niche.com/" />
 
@@ -70,13 +72,14 @@
       ]
     }
     </script>
+    <!-- seo:end -->
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5T3LF9SV"
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

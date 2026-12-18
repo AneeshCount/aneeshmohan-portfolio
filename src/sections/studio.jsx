@@ -34,7 +34,7 @@ export function Process() {
           <button
             onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
-            className="reveal mt-8 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold hover:text-accent transition tactile"
+            className="tap reveal mt-8 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold hover:text-accent transition tactile"
           >
             <span className={`inline-block transition-transform duration-300 ${showAll ? 'rotate-45' : ''}`}>+</span>
             {showAll ? s.work.showLess : `${s.pr.showAll} (${s.trust.length})`}

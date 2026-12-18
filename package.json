@@ -3,16 +3,17 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Aneesh Mohan - Full-Stack & AI Engineer portfolio",
+  "description": "a-niche: AI & software studio website",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "rules": "node scripts/check-content-rules.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "npm run lint && npm run rules && npm run test && npm run build && node scripts/check-build.mjs"
+    "verify": "npm run lint && npm run rules && npm run test && npm run build && node scripts/check-build.mjs",
+    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og-image.png \"file://$PWD/scripts/og-image.html\""
   },
   "dependencies": {
     "@fontsource/bodoni-moda": "^5.2.7",

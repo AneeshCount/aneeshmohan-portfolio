@@ -1,8 +1,19 @@
-import { useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { isHydrating } from '../hydration.js';
 import { useLang } from '../i18n.jsx';
 import { useReveal, useTabs } from '../ui.jsx';
-import { AgentConsole } from '../agent.jsx';
-import { VoiceAgent } from '../voice.jsx';
+
+/* The two consoles, their scripts and the DE/ES/FR transcript dictionaries
+   are the heaviest code on the page and sit well below the fold, so they
+   load as their own chunk instead of delaying the first paint. */
+const VoiceAgent = lazy(() => import('../voice.jsx').then((m) => ({ default: m.VoiceAgent })));
+const AgentConsole = lazy(() => import('../agent.jsx').then((m) => ({ default: m.AgentConsole })));
+
+/* Holds the console's footprint while its chunk arrives, so nothing below
+   jumps when it lands. */
+function ConsoleSkeleton() {
+  return <div className="surface min-h-[34rem] animate-pulse" aria-busy="true" />;
+}
 
 /* ?tab=agent deep-links straight to the ops agent; anything else opens on the
    voice call, which is the stronger first impression. */
@@ -18,6 +29,12 @@ export function Playground() {
   const { s } = useLang();
   const ref = useReveal();
   const [tab, setTab] = useState(initialTab);
+  /* The prerender cannot wait for a lazy chunk, so the server and the
+     hydrating pass both render the skeleton, and the console is requested
+     once the page is live. Without this React discards the boundary's HTML
+     and logs a recoverable error on every visit. */
+  const [live, setLive] = useState(() => !isHydrating());
+  useEffect(() => { setLive(true); }, []);
   const labels = [s.pg.tabVoice, s.pg.tabOps];
   /* Shares the a11y contract with the Services strip and the work orbit, so
      all three are one tab stop with arrow keys inside, rather than three
@@ -49,7 +66,11 @@ export function Playground() {
         </div>
 
         <div {...panelProps('play-panel')} className="reveal mt-7">
-          {tab === 0 ? <VoiceAgent onOps={() => setTab(1)} /> : <AgentConsole />}
+          {live ? (
+            <Suspense fallback={<ConsoleSkeleton />}>
+              {tab === 0 ? <VoiceAgent onOps={() => setTab(1)} /> : <AgentConsole />}
+            </Suspense>
+          ) : <ConsoleSkeleton />}
         </div>
       </div>
     </section>

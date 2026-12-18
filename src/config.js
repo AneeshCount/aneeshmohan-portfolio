@@ -22,7 +22,7 @@ export const ORBIT_DWELL_MS = 5000;
 
 /* Labs cards, index-aligned with `s.labs.items`. null means "not live yet",
    which is what renders the "in the lab" badge instead of a link. */
-export const LAB_LINKS = ['labs/journal/', null, null, null];
+export const LAB_LINKS = ['/labs/journal/', null, null, null];
 
 /* Form relay: Web3Forms (https://web3forms.com). The access key is public by
    design; it maps to the studio inbox without exposing the address anywhere
@@ -39,3 +39,15 @@ export const LANG_KEY = 'lang';
 /* Motion: the visitor's explicit tier choice, when they have made one.
    Absent means "decide from the device and connection" (src/motion.js). */
 export const MOTION_KEY = 'a-niche-motion';
+
+/* Language paths. Each language is prerendered at its own URL so search
+   engines index all four (hreflang), not just whichever the crawler got. */
+export const LANG_PATH = { EN: '/', DE: '/de/', ES: '/es/', FR: '/fr/' };
+export const OG_LOCALE = { EN: 'en_US', DE: 'de_DE', ES: 'es_ES', FR: 'fr_FR' };
+
+/* Reads the language out of a pathname like /de/ or /fr/#work. */
+export function langFromPath(pathname = '') {
+  const m = /^\/(de|es|fr)(\/|$)/i.exec(pathname);
+  return m ? m[1].toUpperCase() : null;
+}
+

@@ -1,10 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/bodoni-moda/600.css';
-import '@fontsource/bodoni-moda/600-italic.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/jetbrains-mono/400.css';
+import '../../src/fonts.js';
 import '../../src/index.css';
 
 /* ════════════════════════════════════════════════════════════════════════

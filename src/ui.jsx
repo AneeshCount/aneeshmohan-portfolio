@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LANGS, useLang } from './i18n.jsx';
 import { applyTier, detectTier, persistTier, resolveTier } from './motion.js';
+import { SERVER_TIER, isHydrating } from './hydration.js';
 
 /* ════════════════════════════════════════════════════════════════════════
    Shared UI primitives and hooks, used by both the homepage sections and the
@@ -8,6 +9,19 @@ import { applyTier, detectTier, persistTier, resolveTier } from './motion.js';
    ════════════════════════════════════════════════════════════════════════ */
 
 export const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+/* Props for an in-page link: a real href (crawlable, middle-clickable,
+   announced as a link) that still scrolls smoothly instead of jumping. */
+export const anchorProps = (id, after) => ({
+  href: `#${id}`,
+  onClick: (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    after?.();
+    scrollTo(id);
+    try { history.replaceState(null, '', `${location.pathname}${location.search}#${id}`); } catch { /* sandboxed */ }
+  },
+});
 
 /* Resolves a palette token to a canvas-usable colour string.
 
@@ -34,9 +48,13 @@ export function tokenColor(el, name, alpha = 1) {
    never starts a rAF loop at `calm`, and the orbit never starts a timer.
    ──────────────────────────────────────────────────────────────────────── */
 export function useMotion() {
-  const [tier, setTier] = useState(resolveTier);
+  const [tier, setTier] = useState(() => (isHydrating() ? SERVER_TIER : resolveTier()));
 
   useEffect(() => { applyTier(tier); }, [tier]);
+
+  /* After a hydrated first paint, swap the server's assumption for the
+     device's real answer. A no-op when the state already matches. */
+  useEffect(() => { setTier(resolveTier()); }, []);
 
   /* A visitor who changes their OS setting mid-visit should not have to
      reload, and should not have an explicit on-page choice overridden. */
@@ -71,7 +89,7 @@ export function MotionToggle({ className = '' }) {
     <button
       onClick={() => setMotion(!moving)}
       aria-pressed={moving}
-      className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted hover:text-ivory transition ${className}`}
+      className={`tap inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted hover:text-ivory transition ${className}`}
     >
       <span
         className={`inline-block w-6 h-3 rounded-full border transition-colors ${
@@ -96,6 +114,7 @@ export function MotionToggle({ className = '' }) {
    would do if it rendered its arc and its fallback strip at the same time. */
 export function useMediaQuery(query) {
   const [matches, setMatches] = useState(() => {
+    if (isHydrating()) return false;
     try { return window.matchMedia?.(query).matches ?? false; } catch { return false; }
   });
   useEffect(() => {
@@ -303,7 +322,7 @@ export function LangSwitch({ className = '' }) {
         <React.Fragment key={l}>
           {i > 0 && <span className="text-hair/20 px-1">·</span>}
           <button onClick={() => setLang(l)} aria-pressed={l === lang}
-            className={`transition ${l === lang ? 'text-accent' : 'text-muted/70 hover:text-ivory'}`}>{l}</button>
+            className={`tap transition ${l === lang ? 'text-accent' : 'text-muted hover:text-ivory'}`}>{l}</button>
         </React.Fragment>
       ))}
     </div>

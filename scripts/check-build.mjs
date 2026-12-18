@@ -10,6 +10,8 @@
      - a custom domain that lost its CNAME, taking the site offline
      - a page missing its canonical or consent bootstrap
      - the homepage quietly growing an article-sized bundle again
+     - a page shipping an empty root (no prerender), broken JSON-LD,
+       or a language page that lost its hreflang alternates
 
    Run: node scripts/check-build.mjs (after npm run build)
    ════════════════════════════════════════════════════════════════════════ */
@@ -17,6 +19,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ARTICLE_IDS } from '../src/insights/meta.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -26,9 +29,15 @@ const SITE_HOST = 'a-niche.com';
    The homepage budget is the important one: the insights teaser reads from
    meta.js so the four languages of article prose stay off the homepage. It
    is a ceiling, not a target, and raising it should be a deliberate act. */
+const home = (dir, lang) => ({
+  path: `${dir}index.html`, canonical: `https://${SITE_HOST}/${dir}`, budgetKb: 320, prerendered: lang, hreflang: true,
+});
 const PAGES = [
-  { path: 'index.html', canonical: `https://${SITE_HOST}/`, budgetKb: 420 },
-  { path: 'insights/index.html', canonical: `https://${SITE_HOST}/insights/` },
+  home('', 'EN'), home('de/', 'DE'), home('es/', 'ES'), home('fr/', 'FR'),
+  { path: 'insights/index.html', canonical: `https://${SITE_HOST}/insights/`, prerendered: 'EN' },
+  ...ARTICLE_IDS.map((id) => ({
+    path: `insights/${id}/index.html`, canonical: `https://${SITE_HOST}/insights/${id}/`, prerendered: 'EN',
+  })),
   { path: 'labs/journal/index.html' },
 ];
 
@@ -66,6 +75,30 @@ for (const page of PAGES) {
     if (!html.includes("'denied'")) fail(`${page.path}: consent defaults are not denied`);
   }
 
+  /* Prerendered: real content in the root, in the language the page claims,
+     or crawlers that skip JavaScript (every AI crawler) see nothing. */
+  if (page.prerendered) {
+    const root = html.match(/<div id="root" data-lang="([A-Z]{2})">([\s\S]*?)<\/div>\s*<\/body>/);
+    if (!root) fail(`${page.path}: root is not prerendered`);
+    else {
+      if (root[1] !== page.prerendered) fail(`${page.path}: rendered in ${root[1]}, expected ${page.prerendered}`);
+      if (!/<h1[\s>]/.test(root[2])) fail(`${page.path}: prerendered markup has no <h1>`);
+      if (root[2].length < 4000) fail(`${page.path}: prerendered markup is suspiciously short`);
+    }
+    if (!html.includes(`<html lang="${page.prerendered.toLowerCase()}"`)) fail(`${page.path}: <html lang> does not match`);
+  }
+
+  /* Every JSON-LD block must parse; a syntax error silently voids all of it. */
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch (e) { fail(`${page.path}: JSON-LD does not parse (${e.message})`); }
+  }
+
+  if (page.hreflang) {
+    for (const l of ['en', 'de', 'es', 'fr', 'x-default']) {
+      if (!html.includes(`hreflang="${l}"`)) fail(`${page.path}: missing hreflang ${l}`);
+    }
+  }
+
   if (page.budgetKb) {
     const scripts = [...html.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]);
     const preloads = [...html.matchAll(/rel="modulepreload"[^>]+href="([^"]+\.js)"/g)].map((m) => m[1]);
@@ -89,7 +122,7 @@ else if (readFileSync(cname, 'utf8').trim() !== SITE_HOST) {
   fail(`CNAME: points at ${readFileSync(cname, 'utf8').trim()}, expected ${SITE_HOST}`);
 }
 
-for (const f of ['robots.txt', 'sitemap.xml', 'favicon.svg', 'og-image.png']) {
+for (const f of ['robots.txt', 'sitemap.xml', 'favicon.svg', 'og-image.png', 'llms.txt', 'llms-full.txt']) {
   if (!existsSync(join(DIST, f))) fail(`${f}: missing from the build`);
 }
 

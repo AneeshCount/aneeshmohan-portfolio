@@ -141,10 +141,12 @@ describe('homepage', () => {
 
   it('links to insights with the current language attached', () => {
     const { container } = mount();
-    const links = [...container.querySelectorAll('a[href^="insights/"]')];
+    const links = [...container.querySelectorAll('a[href^="/insights/"]')];
     expect(links.length).toBeGreaterThan(0);
-    for (const link of links) expect(link.getAttribute('href')).toMatch(/^insights\/\?lang=EN(#|$)/);
+    /* English is the default, so its links are clean article URLs. */
+    for (const link of links) expect(link.getAttribute('href')).toMatch(/^\/insights\/([\w-]+\/)?$/);
     expect(links.map((l) => l.getAttribute('href'))).toContain(insightsHref('EN'));
+    expect(insightsHref('DE', 'why-ai-fails')).toBe('/insights/why-ai-fails/?lang=DE');
   });
 
   it('sends every external link out safely', () => {

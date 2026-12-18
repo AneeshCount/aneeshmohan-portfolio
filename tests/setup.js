@@ -45,4 +45,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   window.location.hash = '';
+  /* Switching language rewrites the URL to /de/ etc.; the next test must
+     start from the root again or it inherits that language. */
+  window.history.replaceState(null, '', '/');
 });

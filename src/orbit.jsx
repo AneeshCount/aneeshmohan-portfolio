@@ -4,6 +4,10 @@ import { tick } from './motion.js';
 import { DotField } from './ornament.jsx';
 import { ORBIT_DWELL_MS } from './config.js';
 
+/* Layout effects cannot run in the build-time prerender; there the plain
+   effect is a silent no-op, which is all the server needs. */
+const useIsoLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
+
 /* ════════════════════════════════════════════════════════════════════════
    ORBIT
 
@@ -132,7 +136,7 @@ export function Orbit({ items, active, onSelect, panelId, label, children }) {
      container is a grid track, so it also resizes when the panel's content
      changes, not just when the window does. The resize listener is the fallback
      for browsers without ResizeObserver. */
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = arcRef.current;
     if (!el) return;
 
