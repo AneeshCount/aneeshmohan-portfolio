@@ -164,4 +164,8 @@
     <loc>https://a-niche.com/labs/journal/</loc>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://a-niche.com/labs/budgeter/</loc>
+    <priority>0.5</priority>
+  </url>
 </urlset>
