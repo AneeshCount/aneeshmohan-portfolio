@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LANGS, STR } from '../src/i18n.jsx';
 import { METRICS, PROJECTS, SKILLS, SOCIALS } from '../src/data.js';
@@ -18,6 +20,13 @@ describe('projects', () => {
     for (const p of PROJECTS) {
       expect(p.name, p.id).toBeTruthy();
       expect(p.tech.length, p.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('only points at screenshots that exist, and only for live projects', () => {
+    for (const p of PROJECTS.filter((x) => x.shot)) {
+      expect(p.link, `${p.id} has a shot but no link`).toBeTruthy();
+      expect(existsSync(join(process.cwd(), 'public', p.shot)), p.shot).toBe(true);
     }
   });
 

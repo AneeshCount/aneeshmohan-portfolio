@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "verify": "npm run lint && npm run rules && npm run test && npm run build && node scripts/check-build.mjs",
-    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og-image.png \"file://$PWD/scripts/og-image.html\""
+    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og-image.png \"file://$PWD/scripts/og-image.html\"",
+    "shots": "node scripts/capture-work.mjs"
   },
   "dependencies": {
     "@fontsource/bodoni-moda": "^5.2.7",

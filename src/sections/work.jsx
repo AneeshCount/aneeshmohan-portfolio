@@ -33,6 +33,20 @@ function Detail({ project, tr, index, total, s }) {
         )}
       </div>
 
+      {/* Fixed 2:1 box anchored to the top of the capture: no layout shift
+          while it loads, and the fold of each demo is what shows. Lazy, so
+          only the card on screen costs a request. */}
+      {project.shot && (
+        <div className="mt-5 overflow-hidden rounded-xl border border-hair/10 bg-hair/[0.03]">
+          <img
+            src={project.shot}
+            alt={`${project.name}, screenshot of the live product`}
+            width="960" height="480" loading="lazy" decoding="async"
+            className="block w-full aspect-[2/1] object-cover object-top"
+          />
+        </div>
+      )}
+
       <h3 className="display-3 mt-5">{project.name}</h3>
       <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{tr.tag}</p>
       <p className="card-body mt-5">{tr.blurb}</p>

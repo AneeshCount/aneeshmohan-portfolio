@@ -9,6 +9,9 @@
    the alignment, so reordering here without reordering i18n fails CI.
    ════════════════════════════════════════════════════════════════════════ */
 
+/* `shot` is a 960x600 capture of the live demo (npm run shots, then review
+   by eye). Only projects whose capture shows the real product carry one: a
+   sign-up gate or a dashboard with no data loaded sells less than no image. */
 export const PROJECTS = [
   {
     id: 'ridergy',
@@ -18,30 +21,35 @@ export const PROJECTS = [
   },
   {
     id: 'aurora-mentors',
+    shot: '/work/aurora-mentors.webp',
     name: 'Aurora Mentors',
     tech: ['Next.js 14', 'Supabase', 'NextAuth', 'Razorpay', 'Marketplace'],
     link: 'https://auroramentors.com',
   },
   {
     id: 'retailmind',
+    shot: '/work/retailmind.webp',
     name: 'RetailMind',
     tech: ['React', 'AI Agent', 'Forecasting', 'Tailwind'],
     link: 'https://retailmind-demo.vercel.app/',
   },
   {
     id: 'cargolink',
+    shot: '/work/cargolink.webp',
     name: 'CargoLink',
     tech: ['React', 'Tailwind', 'Node', 'Calculator'],
     link: 'https://aneeshcount.github.io/cargolink-logistics-demo/',
   },
   {
     id: 'daksh-sathi',
+    shot: '/work/daksh-sathi.webp',
     name: 'Daksh Sathi',
     tech: ['React PWA', 'Wallet/Escrow', 'Tailwind', 'PostgreSQL'],
     link: 'https://daksh-sathi-demo.vercel.app/',
   },
   {
     id: 'solstice-connect',
+    shot: '/work/solstice-connect.webp',
     name: 'Solstice CONNECT',
     tech: ['Next.js', 'Prisma', 'PostgreSQL', 'QR/Camera', 'Admin Portal'],
     link: 'https://solstice-connect.vercel.app',
@@ -54,6 +62,7 @@ export const PROJECTS = [
   },
   {
     id: 'scrapline',
+    shot: '/work/scrapline.webp',
     name: 'ScrapLine',
     tech: ['Next.js', 'TypeScript', 'Supabase', 'Stripe', 'RLS'],
     link: 'https://scrapline-mvp.vercel.app',
@@ -66,6 +75,7 @@ export const PROJECTS = [
   },
   {
     id: 'collections-portal',
+    shot: '/work/collections-portal.webp',
     name: 'Collections Portal',
     tech: ['Next.js', 'Supabase', 'RLS', 'Field Ops'],
     link: 'https://collections-portal-pi.vercel.app/demo?passkey=bqsM2C5Qnkch',
@@ -84,6 +94,7 @@ export const PROJECTS = [
   },
   {
     id: 'giftr',
+    shot: '/work/giftr.webp',
     name: 'Giftr',
     tech: ['Next.js', 'Prisma', 'PostgreSQL', 'AI Agent'],
     link: 'https://giftr-liart.vercel.app',
