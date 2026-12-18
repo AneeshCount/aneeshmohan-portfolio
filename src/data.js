@@ -71,7 +71,7 @@ export const PROJECTS = [
     id: 'meridian',
     name: 'Meridian',
     tech: ['Laravel', 'jQuery', 'RBAC', 'Chart.js', 'Stripe'],
-    link: 'https://bizplatform-poc.onrender.com',
+    link: null,
   },
   {
     id: 'collections-portal',
