@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a1014" />
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="theme-color" content="#0B0E1A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
 
     <!-- Consent Mode v2 defaults: analytics stays denied until the visitor
          accepts the cookie banner (src/consent.jsx). Must run before GTM loads. -->
@@ -31,73 +35,127 @@
     </script>
     <!-- End Google Tag Manager -->
 
+    <link rel="preload" href="/assets/bodoni-moda-latin-500-normal-CtAcMono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/inter-latin-400-normal-C38fXH4l.woff2" as="font" type="font/woff2" crossorigin />
     <title>Insights · Why AI projects fail and what a head start buys · a-niche</title>
     <meta name="description" content="Field notes from shipping AI into production: why most companies get no results from AI, and the compounding cost of being late to it. Written by the a-niche studio." />
-    <meta name="keywords" content="why AI projects fail, AI adoption, AI ROI, agentic AI strategy, AI competitive advantage, AI pilot to production" />
-
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://a-niche.com/insights/" />
 
-    <!-- Open Graph (LinkedIn, WhatsApp, Slack link previews) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="a-niche" />
     <meta property="og:url" content="https://a-niche.com/insights/" />
-    <meta property="og:title" content="Insights · Why AI projects fail and what a head start buys" />
-    <meta property="og:description" content="Field notes from shipping AI into production: why most companies get nothing back from AI, and the compounding cost of being late." />
+    <meta property="og:title" content="Insights · Why AI projects fail and what a head start buys · a-niche" />
+    <meta property="og:description" content="Field notes from shipping AI into production: why most companies get no results from AI, and the compounding cost of being late to it. Written by the a-niche studio." />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://a-niche.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-
-    <!-- Twitter / X -->
+    <meta property="og:image:alt" content="a-niche, AI and software studio" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Insights · Why AI projects fail and what a head start buys" />
-    <meta name="twitter:description" content="Field notes from shipping AI into production, from the a-niche studio." />
+    <meta name="twitter:site" content="@aniche03" />
+    <meta name="twitter:title" content="Insights · Why AI projects fail and what a head start buys · a-niche" />
+    <meta name="twitter:description" content="Field notes from shipping AI into production: why most companies get no results from AI, and the compounding cost of being late to it. Written by the a-niche studio." />
     <meta name="twitter:image" content="https://a-niche.com/og-image.png" />
-    <meta name="twitter:creator" content="@aniche03" />
-
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://a-niche.com/#org",
+      "name": "a-niche",
+      "url": "https://a-niche.com/",
+      "logo": "https://a-niche.com/favicon.svg"
+    },
+    {
       "@type": "Blog",
+      "@id": "https://a-niche.com/insights/#blog",
       "name": "a-niche Insights",
       "url": "https://a-niche.com/insights/",
       "description": "Field notes from building and running AI in production.",
       "publisher": {
-        "@type": "Organization",
-        "name": "a-niche",
-        "url": "https://a-niche.com/",
-        "logo": "https://a-niche.com/favicon.svg"
+        "@id": "https://a-niche.com/#org"
       },
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://a-niche.com/insights/why-ai-fails/#article",
           "headline": "Why most companies get nothing back from AI",
-          "description": "Model quality stopped being the bottleneck a while ago. Six reasons the pilot never turned into a line on the P&L.",
-          "url": "https://a-niche.com/insights/#why-ai-fails",
+          "description": "Model quality stopped being the bottleneck a while ago. Here are the six reasons the pilot never turned into a line on the P&L, and what the projects that pay for themselves do differently.",
+          "url": "https://a-niche.com/insights/why-ai-fails/",
+          "mainEntityOfPage": "https://a-niche.com/insights/why-ai-fails/",
           "datePublished": "2026-07-20",
-          "inLanguage": ["en", "de", "es", "fr"],
-          "author": { "@type": "Organization", "name": "a-niche" }
+          "dateModified": "2026-07-20",
+          "inLanguage": "en",
+          "articleSection": "Adoption",
+          "timeRequired": "PT7M",
+          "image": "https://a-niche.com/og-image.png",
+          "author": {
+            "@id": "https://a-niche.com/#org"
+          },
+          "publisher": {
+            "@id": "https://a-niche.com/#org"
+          },
+          "isPartOf": {
+            "@id": "https://a-niche.com/insights/#blog"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://a-niche.com/insights/ai-advantage/#article",
           "headline": "The compounding cost of being late to AI",
-          "description": "Being ahead is not about buying the newest model. It is about the two years of process, data and fluency a competitor cannot buy later.",
-          "url": "https://a-niche.com/insights/#ai-advantage",
+          "description": "Being ahead is not about buying the newest model. It is about the two years of process, data and fluency that your competitor cannot buy later at any price.",
+          "url": "https://a-niche.com/insights/ai-advantage/",
+          "mainEntityOfPage": "https://a-niche.com/insights/ai-advantage/",
           "datePublished": "2026-07-24",
-          "inLanguage": ["en", "de", "es", "fr"],
-          "author": { "@type": "Organization", "name": "a-niche" }
+          "dateModified": "2026-07-24",
+          "inLanguage": "en",
+          "articleSection": "Strategy",
+          "timeRequired": "PT6M",
+          "image": "https://a-niche.com/og-image.png",
+          "author": {
+            "@id": "https://a-niche.com/#org"
+          },
+          "publisher": {
+            "@id": "https://a-niche.com/#org"
+          },
+          "isPartOf": {
+            "@id": "https://a-niche.com/insights/#blog"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "a-niche",
+          "item": "https://a-niche.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://a-niche.com/insights/"
         }
       ]
     }
+  ]
+}
     </script>
-    <script type="module" crossorigin src="../assets/insights-C1-5GpL-.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/index-T9V2fTi2.js">
-    <link rel="modulepreload" crossorigin href="../assets/meta-CgVVHS8z.js">
-    <link rel="stylesheet" crossorigin href="../assets/style-JzmZFnF4.css">
+    <script type="module" crossorigin src="/assets/insights-xA_gYFT1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/client-CjsCkFQz.js">
+    <link rel="modulepreload" crossorigin href="/assets/boot-CkmlOtIz.js">
+    <link rel="stylesheet" crossorigin href="/assets/style-s8gKJmfk.css">
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5T3LF9SV"
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
+    <div id="root" data-lang="EN"><header class="sticky top-0 z-50 bg-ink/90 backdrop-blur-md border-b border-hair/8"><nav class="shell-narrow h-16 flex items-center justify-between"><a href="/" class="text-ivory"><span class="inline-flex items-center gap-2.5 "><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-ivory/80"><path d="M6.5 19V11.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 5.5 5.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="12" cy="12.5" r="1.6" class="fill-accent"></circle></svg><span class="font-display tracking-tight text-ivory">a<span class="text-accent">-</span>niche</span></span></a><div class="flex items-center font-mono text-[10px] tracking-[0.08em] "><button aria-pressed="true" class="tap transition text-accent">EN</button><span class="text-hair/20 px-1">·</span><button aria-pressed="false" class="tap transition text-muted hover:text-ivory">DE</button><span class="text-hair/20 px-1">·</span><button aria-pressed="false" class="tap transition text-muted hover:text-ivory">ES</button><span class="text-hair/20 px-1">·</span><button aria-pressed="false" class="tap transition text-muted hover:text-ivory">FR</button></div></nav></header><main><div class="shell-narrow section-y"><a href="/" class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ivory transition">← a-niche</a><div class="reveal mt-10"><div class="eyebrow">Insights</div><h1 class="mt-6 font-display text-[2.5rem] sm:text-[3.5rem] leading-[1.05] tracking-tight text-ivory">Notes from shipping AI into production</h1><p class="mt-6 text-lg text-muted leading-relaxed max-w-xl">Field notes from building and running AI in production, written for the people who have to sign off on it.</p></div><div class="mt-14 grid gap-6"><a href="/insights/why-ai-fails/" class="reveal block surface spot p-7 sm:p-8 text-left hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300"><div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]"><span class="text-accent">Adoption</span><span class="text-hair/25">·</span><time class="text-muted" dateTime="2026-07-20">2026-07-20</time><span class="text-hair/25">·</span><span class="text-muted">7<!-- --> <!-- -->min read</span></div><h2 class="mt-5 font-display text-2xl sm:text-3xl text-ivory leading-snug">Why most companies get nothing back from AI</h2><p class="mt-4 text-[15px] text-muted leading-relaxed">Model quality stopped being the bottleneck a while ago. Here are the six reasons the pilot never turned into a line on the P&amp;L, and what the projects that pay for themselves do differently.</p><span class="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Read →<!-- --> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a href="/insights/ai-advantage/" class="reveal block surface spot p-7 sm:p-8 text-left hover:border-accent/40 hover:-translate-y-0.5 transition-all duration-300"><div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]"><span class="text-accent">Strategy</span><span class="text-hair/25">·</span><time class="text-muted" dateTime="2026-07-24">2026-07-24</time><span class="text-hair/25">·</span><span class="text-muted">6<!-- --> <!-- -->min read</span></div><h2 class="mt-5 font-display text-2xl sm:text-3xl text-ivory leading-snug">The compounding cost of being late to AI</h2><p class="mt-4 text-[15px] text-muted leading-relaxed">Being ahead is not about buying the newest model. It is about the two years of process, data and fluency that your competitor cannot buy later at any price.</p><span class="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Read →<!-- --> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div><div class="mt-16 rounded-xl border border-gold/25 bg-gold/[0.03] p-7 sm:p-9"><h3 class="font-display text-xl text-ivory">Want a second opinion on your AI plan?</h3><p class="mt-3 text-[14px] text-muted leading-relaxed">A fixed-fee audit maps the highest-ROI automations in your operation, with a costed roadmap. The fee is credited against your first build.</p><a href="/#contact" class="mt-6 inline-flex items-center gap-2 rounded-full bg-gold text-ink font-mono text-[11px] uppercase tracking-[0.18em] px-6 py-3 hover:bg-ivory transition">Start a conversation →</a></div></div></main><footer class="border-t border-hair/8"><div class="shell-narrow py-10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted"><a href="/" class="text-ivory text-sm normal-case"><span class="inline-flex items-center gap-2.5 "><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-ivory/80"><path d="M6.5 19V11.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 5.5 5.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="12" cy="12.5" r="1.6" class="fill-accent"></circle></svg><span class="font-display tracking-tight text-ivory">a<span class="text-accent">-</span>niche</span></span></a><span>© <!-- -->2026<!-- --> a-niche</span></div></footer></div>
   </body>
 </html>

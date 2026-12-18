@@ -1,0 +1,210 @@
+# a-niche
+
+> a-niche is a senior-led AI and software studio. We build voice agents, AI agents and automations, and secure web and mobile products, from idea to production, for clients worldwide.
+
+a-niche is a senior-led AI and software studio working with clients worldwide. Every project is led end to end by a senior engineer, billed per shipped milestone, and handed over with full source code and IP.
+
+## Services
+- Voice agents: AI receptionists and outbound callers that answer, qualify, book and follow up, around the clock, in any language.
+- AI agents & automations: Agents that run real operations: triage, reporting, follow-ups, back-office flows that execute themselves.
+- WhatsApp & support AI: Assistants on WhatsApp and your site that sell, support and answer from your own documents, with clean human handoff.
+- Web & mobile apps: Secure, fully integrated full-stack apps: auth, payments, admin panels, APIs, installable on any phone.
+- SaaS & MVPs: Blank page to paying users: multi-tenant products with billing, infra and CI, shipped in weeks.
+- Dashboards & analytics: Forecasting, AI insights and reporting that executives actually read and act on.
+- Integrations & internal tools: Your CRM, calendar, inbox and telephony stitched into one system that updates itself.
+- Websites that sell: Conversion-focused marketing sites with calculators, lead capture and clean SEO.
+- Not sure where AI fits your business? Start with a fixed-fee AI audit: a two-week deep dive that maps the highest-ROI automations in your operation, with a costed roadmap. The fee is credited against your first build.
+
+## Selected work
+- [RiDERgy](https://demo.ridergy.com): Flagship · Agentic AI. An EV charging and energy-management SaaS built from the ground up. Agentic watchdogs continuously monitor chargers, batteries and solar, while an LLM chat layer lets users control the system in plain language: start a vehicle charging, shift load to solar, or push a schedule, and the agents execute.
+- [Aurora Mentors](https://auroramentors.com): Live Product · Mentorship Marketplace. A two-sided mentorship marketplace: students planning to study abroad book verified mentors already at universities around the world, with paid sessions, contact unlock after checkout, document feedback, mentor earnings dashboards and multi-author guides. Built and run as our own product, expanding beyond study abroad.
+- [RetailMind](https://retailmind-demo.vercel.app/): AI Retail Intelligence. An AI dashboard for supermarkets and chains: demand forecasting with confidence bands, an AI reorder engine ranking SKUs by days-of-cover, price-optimization recommendations, and an agentic insights assistant that answers questions and proposes the next action.
+- [CargoLink](https://aneeshcount.github.io/cargolink-logistics-demo/): Logistics Platform. A modern logistics company site with a real-time shipment cost calculator (volumetric weight, multi-mode pricing, fuel and GST), a live tracking widget, and a validated lead-capture flow. Built as a conversion-focused marketing site.
+- [Daksh Sathi](https://daksh-sathi-demo.vercel.app/): Hyperlocal Marketplace PWA. A 33-service hyperlocal marketplace as an installable PWA: a multi-screen booking flow, masonry partner portfolios with verified badges, and a wallet and escrow payment model with a 30:70 split released by customer PIN.
+- [Solstice CONNECT](https://solstice-connect.vercel.app): Event Registration & Management Portal. A full event platform built from an SRS in days: dual participant/exhibitor registration with real QR passes and calendar invites, a separate admin portal with a live dashboard, drag-free agenda management, camera-based QR check-in with duplicate detection, and CSV/Excel/PDF exports.
+- ESPAI: IoT · AI Firmware Copilot. A local AI assistant that turns a plain-language description into working ESP32 firmware: it plans the project, generates the architecture and modular FreeRTOS code, writes the files into an Arduino project, builds locally and flashes the board only when a device is safely detected. IoT and microcontroller work, from prompt to hardware.
+- [ScrapLine](https://scrapline-mvp.vercel.app): Account & Payments Portal. A scrap and recycling pickup platform built as a working prototype in a day: a password-protected customer portal with registration, login and profile editing, Stripe payments verified server-side, an admin panel for managing customers and pickup tickets, and a Postgres data model with row-level security so customers only ever see and edit their own records.
+- [Meridian](https://bizplatform-poc.onrender.com): RBAC Business Dashboard. A role-based business dashboard proving out a Laravel + jQuery stack end to end: session-based auth with three enforced roles, live AJAX KPI dashboards with filtering, charting and CSV export, and a swappable payment-gateway service, sandbox today, real Stripe with a one-line config change.
+- [Collections Portal](https://collections-portal-pi.vercel.app/demo?passkey=bqsM2C5Qnkch): Field Collections App. A field-collections app built for a client outreach: employees log in, pick a collection mode, and log an amount that saves instantly to a real database, each person only ever seeing their own entries. Built on Vercel and Supabase so it runs on real data, not a mockup.
+- [Smart Money Dashboard](https://smart-money-dashboard-prototype.vercel.app): Crypto Analytics Prototype. A dashboard tracking a public Binance Futures "Smart Money" trader profile: ROI, PnL, margin balance, win rate, drawdown and net transfer, refreshed daily by a scheduled scraper and stored in Supabase. Built after reverse-engineering the target's network traffic to confirm which stats are public versus login-gated.
+- Treasure Hunt: Live City Treasure Hunt PWA. A mobile-first PWA for running live, time-based city treasure hunt events: team leaders register with an event code, teams solve location-based clues about real places, and prove they found each spot via GPS, photo or an answer code before the next stop unlocks, all tracked on a live shared leaderboard.
+- [Giftr](https://giftr-liart.vercel.app): AI Gifting Platform. A premium gifting platform: create a universal wishlist, share one link or QR code anywhere, and let anyone gift you, either by buying an item directly or sending cash that Giftr's AI converts into the best possible gift across vendors, purchased and shipped automatically, with the recipient's address never revealed to givers.
+- ResumeSearch: AI Recruiting Platform. An internal recruiting platform: upload or email-intake resumes, auto-tag them by industry, function and seniority, then search or ask natural-language questions across the whole candidate pool using RAG over embedded resume data. Works fully offline with a tagging fallback when no LLM key is configured.
+- Reseller Panel: RBAC Wallet & Payments Portal. A dependency-free reseller storefront panel: client and admin dashboards, a wallet system with manual QR-based top-ups and admin-approved credit, a pluggable upstream-provider API for auto-fulfilment, and a token-based password reset flow, all on a plain PHP/MySQL stack built to run on ordinary shared hosting.
+- Nmap Pro: Network Scanning Dashboard. A browser dashboard that wraps the real nmap binary: enter targets, pick TCP SYN, TCP Connect or UDP scans, watch progress live, then search, sort and export results as CSV or JSON. Runs locally against your own network, since scanning needs a real network-facing host and often root privileges.
+
+## How we work
+- Senior-led, always: Every project is led end to end by a senior engineer, never handed off to juniors. Vetted specialist designers and engineers join as your scope grows, so capacity is never the bottleneck.
+- Your IP, fully yours: Clean contracts, NDA before you share anything sensitive, and full source code and IP transfer on completion.
+- Security by default: Least-privilege access, encrypted secrets, audit trails and GDPR-aware data handling on every build.
+- Global, async-first: Clients across US, EU, Middle East and Asia get overlap hours, weekly demo videos and one accountable point of contact.
+- Milestone billing: Pay per shipped milestone, never for promises. Direct bank transfer works great, or platform escrow if you prefer: Upwork, Malt, Contra, your choice.
+- Supported after launch: Documentation, handover training and 30 days of included support with every build. Long-term care via retainers.
+
+## FAQ
+### What does a-niche build?
+a-niche builds voice AI agents (AI receptionists and outbound callers), AI agents and automations that run real operations, WhatsApp and support assistants, and full-stack web apps, mobile apps, SaaS products and MVPs. Every build is production-grade: secure, integrated with your existing tools, and handed over with full source code.
+
+### How much does an AI agent or voice agent project cost?
+Every project is quoted at a fixed price per milestone after a short scoping call, so you never pay for promises. If you are not sure where AI fits, start with the fixed-fee AI audit: a two-week deep dive that maps your highest-ROI automations with a costed roadmap, and the fee is credited against your first build.
+
+### How long does it take to launch?
+A focused voice agent or automation typically goes live in a few weeks, and an MVP or SaaS product ships in weeks rather than months. You see working software in a weekly demo from the first milestone onwards.
+
+### Which AI models and platforms do you use?
+We choose per project and stay vendor-neutral: Anthropic Claude and OpenAI models, LangGraph and MCP for agents, ElevenLabs, Cartesia, Deepgram, Vapi, Retell, LiveKit and Twilio for voice, and AWS, Google Cloud, Supabase, PostgreSQL and Vercel for infrastructure.
+
+### Do you work with international clients?
+Yes. a-niche works with clients across the US, EU, Middle East and Asia, async-first, with overlap hours, weekly demo videos and one accountable point of contact. Payment is by direct bank transfer or platform escrow such as Upwork, Malt or Contra.
+
+### Who owns the code and the IP?
+You do. We sign an NDA before you share anything sensitive, and full source code and IP transfer to you on completion, with documentation, handover training and 30 days of included support.
+
+### Can a voice agent speak languages other than English?
+Yes. Production voice agents can answer and call in most major languages, and the demos on this site run in English, German, Spanish and French.
+
+## Pages
+- [Home](https://a-niche.com/): services, work, live voice and ops agent demos, contact
+- [Deutsch](https://a-niche.com/de/), [Español](https://a-niche.com/es/), [Français](https://a-niche.com/fr/)
+- [Insights](https://a-niche.com/insights/): field notes from shipping AI into production
+- [Why most companies get nothing back from AI](https://a-niche.com/insights/why-ai-fails/): Model quality stopped being the bottleneck a while ago. Here are the six reasons the pilot never turned into a line on the P&L, and what the projects that pay for themselves do differently.
+- [The compounding cost of being late to AI](https://a-niche.com/insights/ai-advantage/): Being ahead is not about buying the newest model. It is about the two years of process, data and fluency that your competitor cannot buy later at any price.
+- [Full text for language models](https://a-niche.com/llms-full.txt)
+
+## Contact
+- Project enquiries: https://a-niche.com/#contact
+- LinkedIn: https://www.linkedin.com/in/aneeshmohan3
+- X: https://x.com/aniche03
+
+---
+
+# Insights, full text
+
+# Why most companies get nothing back from AI
+
+Published 2026-07-20 by a-niche · 7 min read · https://a-niche.com/insights/why-ai-fails/
+
+Model quality stopped being the bottleneck a while ago. Here are the six reasons the pilot never turned into a line on the P&L, and what the projects that pay for themselves do differently.
+
+Almost every company we talk to has already tried AI. A pilot, a chatbot, a subscription for the whole team. A surprising number have nothing to show for it: no hours saved they can point to, no cost line that moved, no customer who noticed. Then the conclusion sets in that AI is overhyped.
+
+It is not the model. The systems available today are far better than the work most companies are asking of them. The failures are almost always the same six, and every one of them is fixable.
+
+
+## 1. You bought a chatbot when you needed a job done
+
+A chatbot answers. An agent finishes. The difference matters because a business does not have a shortage of answers, it has a backlog of unfinished work: calls not returned, quotes not sent, invoices not chased, tickets not triaged. If your AI produces text that a human then has to act on, you have added a step, not removed one.
+
+The fix is to define the deliverable before the tool. Not "an AI assistant for the sales team" but "every inbound lead gets a qualified reply and a booked slot within four minutes, at any hour". That sentence is testable. "AI assistant" is not.
+
+
+## 2. It cannot touch the systems where work actually happens
+
+An AI that cannot write to your CRM, your calendar, your database or your phone line is a suggestion engine. Nearly all of the value in automation sits on the write side, and that is exactly the side most pilots skip, because it needs real integration work, real permissions and a rollback story.
+
+This is the single biggest split we see between projects that quietly die and projects that get renewed. Read-only AI is a demo. AI with scoped write access, an audit trail, and a human approval step where the stakes justify one, is a colleague.
+
+
+## 3. Nobody agreed what "working" means
+
+Ask most teams how their AI pilot performed and you get impressions. It felt useful. It got something wrong once. Somebody in operations did not like it.
+
+You cannot manage what you never measured. Before anything ships, capture the baseline: how many minutes per ticket today, what share of calls actually get answered, how long from lead to first reply, and what each of those costs you fully loaded. Then set the bar the agent has to clear, and build a small evaluation set of real cases with known-good outcomes so you can tell a regression from bad luck.
+
+> A single hallucination kills a project that had no numbers. On a project that has them, it is just a bug report.
+
+
+## 4. The pilot was designed never to end
+
+Pilots that run on synthetic data, in a sandbox, with no owner and no end date, are a way of looking busy without deciding anything. Six months later the tooling has moved on, the internal champion has changed jobs, and the work restarts from zero.
+
+Give it a live slice instead. One team, one workflow, real data, real customers, four to six weeks, and a go or no-go at the end. A narrow thing in production teaches you more in two weeks than a broad thing in staging teaches you in two quarters.
+
+
+## 5. You automated a process that was already broken
+
+AI is an amplifier. Point it at a workflow with unclear ownership, three sources of truth and a pile of undocumented exceptions, and you get wrong answers faster and at scale. The mess was being absorbed by human judgment, and automating the workflow is exactly what removes that judgment.
+
+Where a process is genuinely broken, fix the process first or pick a different one. There is almost always a cleaner, more expensive, more repetitive workflow sitting next to it that would have been the better first target anyway.
+
+
+## 6. Nobody's job got easier, so nobody used it
+
+Adoption is not a training problem. People use a tool when it removes work they hate, and quietly ignore it when it adds a review step to work they were already doing fine. If your agent needs a person to check its output every single time, you have hired an intern and handed the supervision job to your most expensive employee.
+
+Aim the first build at work your team actively dislikes: after-hours calls, data entry, first-line triage, chasing documents. Adoption takes care of itself when the alternative is worse.
+
+
+## What the ones that work look like
+
+The projects that pay for themselves are unglamorous, and they share a shape:
+
+1. One workflow, chosen because it is expensive, repetitive and measurable.
+2. A baseline number captured before anything is built.
+3. Write access to the real systems, scoped tightly, with an audit trail.
+4. A defined failure path: what the agent does when it is unsure, and who it escalates to.
+5. Live with real users inside weeks, not a demo held back for quarters.
+6. One accountable owner with the authority to kill it.
+
+None of that is really about AI. It is ordinary delivery discipline, applied to a technology that people keep treating as an exception to it. That is the actual reason most companies get nothing back.
+
+---
+
+# The compounding cost of being late to AI
+
+Published 2026-07-24 by a-niche · 6 min read · https://a-niche.com/insights/ai-advantage/
+
+Being ahead is not about buying the newest model. It is about the two years of process, data and fluency that your competitor cannot buy later at any price.
+
+There is a comfortable argument for waiting. The tools change every month, prices keep falling, and today's clever integration is next year's checkbox feature. Let someone else pay the tuition, then adopt the mature version. For most technologies that argument has been correct.
+
+It is wrong here, and the reason is specific: almost none of the advantage lives in the model.
+
+
+## The model is the part you can buy later. Everything else is not.
+
+A frontier model is a commodity, and a rented one. Your competitor can subscribe to the same model tomorrow, at the same price you pay. What they cannot subscribe to, on the day they decide to start, is any of this:
+
+- Workflows already reshaped around what an agent can actually do.
+- Clean, structured, reachable data, because two years of AI work forced the cleanup.
+- Evaluation sets and guardrails built out of real production failures.
+- A team that knows from experience where this works and where it does not.
+- Customers who are already used to your response times.
+
+Each of those took calendar time to build, not budget. That is what makes the gap compound instead of close.
+
+
+## The gap shows up in unit economics, not in press releases
+
+Strip the language away and adopting AI well does one thing: it lowers the marginal cost of an operation, usually by a lot, and it removes the queue.
+
+A competitor whose front desk answers every call at 2am, whose quotes go out in ninety seconds instead of two days, and whose support costs a fraction per ticket, is not winning because of technology. They are winning because they can now say yes to work you have to turn down, and charge less for it.
+
+You will not see this as an announcement. You will see it as a slow, unexplained decline in win rate.
+
+> Nobody loses to AI. They lose to a competitor whose response time went from two days to two minutes.
+
+
+## Waiting has a price, and it is measurable
+
+The honest way to look at it is not "should we do AI". It is arithmetic. Take one workflow. Count what it costs today: hours, salary, error rate, deals lost to slow response. Multiply by the number of quarters you expect to wait. That is the invoice for the decision to wait, and it is usually larger than the build would have been.
+
+Then add the part that never makes it onto the invoice: the process changes, the hiring and the data work you will be doing under time pressure later, while a competitor did it calmly now.
+
+
+## Being ahead does not mean being reckless
+
+Ahead does not mean rewriting your company around a chatbot or signing a seven-figure platform contract. In practice it means:
+
+1. Picking one workflow a quarter and actually shipping it.
+2. Keeping the model layer swappable, because it will be swapped.
+3. Owning your data, your prompts and your evaluation sets, whoever builds them.
+4. Building institutional knowledge, not just a vendor relationship.
+5. Being willing to kill something that is not working, quickly and without drama.
+
+That is a modest, unexciting programme. Run for two years it produces something a competitor cannot catch up on by writing a cheque, which is the entire point.
+
+
+## The window is narrower than it looks
+
+Capability is commoditizing fast, and people read that as a reason to relax. It is the opposite. When everyone has the same models, the differentiator moves entirely to integration, proprietary process and data, and those are precisely the slow parts to build. The advantage available to a company that starts now is not a better model than its competitors will have. It is a two-year head start on everything the model plugs into.
