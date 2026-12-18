@@ -26,7 +26,7 @@ jobs:
 
       # Publish the exact build that was verified rather than a second build
       # that might not be identical.
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: dist
           path: dist
