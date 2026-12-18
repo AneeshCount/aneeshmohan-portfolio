@@ -168,4 +168,12 @@
     <loc>https://a-niche.com/labs/budgeter/</loc>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://a-niche.com/labs/gifting/</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://a-niche.com/labs/blindr/</loc>
+    <priority>0.5</priority>
+  </url>
 </urlset>
