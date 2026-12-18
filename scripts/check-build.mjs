@@ -34,10 +34,12 @@ const home = (dir, lang) => ({
 });
 const PAGES = [
   home('', 'EN'), home('de/', 'DE'), home('es/', 'ES'), home('fr/', 'FR'),
-  { path: 'insights/index.html', canonical: `https://${SITE_HOST}/insights/`, prerendered: 'EN' },
-  ...ARTICLE_IDS.map((id) => ({
-    path: `insights/${id}/index.html`, canonical: `https://${SITE_HOST}/insights/${id}/`, prerendered: 'EN',
-  })),
+  ...[['', 'EN'], ['de/', 'DE'], ['es/', 'ES'], ['fr/', 'FR']].flatMap(([dir, lang]) => [
+    { path: `${dir}insights/index.html`, canonical: `https://${SITE_HOST}/${dir}insights/`, prerendered: lang, hreflang: true },
+    ...ARTICLE_IDS.map((id) => ({
+      path: `${dir}insights/${id}/index.html`, canonical: `https://${SITE_HOST}/${dir}insights/${id}/`, prerendered: lang, hreflang: true,
+    })),
+  ]),
   { path: 'labs/journal/index.html' },
 ];
 

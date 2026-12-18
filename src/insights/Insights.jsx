@@ -190,11 +190,16 @@ export default function Insights() {
   const id = currentId();
   useSpotlight();
 
-  /* Rewrite a legacy /insights/#id link to the article's real URL. */
+  /* Keep the address bar on the page being read: a legacy /insights/#id or
+     ?lang= link, or a language switch, all land on the clean prerendered URL
+     for that article in that language. */
   useEffect(() => {
-    if (id && window.location.hash === `#${id}`) {
-      try { history.replaceState(null, '', insightsHref(lang, id)); } catch { /* sandboxed */ }
-    }
+    try {
+      const next = insightsHref(lang, id);
+      if (window.location.pathname + window.location.search + window.location.hash !== next) {
+        history.replaceState(null, '', next);
+      }
+    } catch { /* sandboxed */ }
   }, [id, lang]);
   const ui = uiFor(lang);
   const article = id ? getArticle(lang, id) : null;

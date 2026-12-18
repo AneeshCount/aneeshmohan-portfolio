@@ -146,7 +146,7 @@ describe('homepage', () => {
     /* English is the default, so its links are clean article URLs. */
     for (const link of links) expect(link.getAttribute('href')).toMatch(/^\/insights\/([\w-]+\/)?$/);
     expect(links.map((l) => l.getAttribute('href'))).toContain(insightsHref('EN'));
-    expect(insightsHref('DE', 'why-ai-fails')).toBe('/insights/why-ai-fails/?lang=DE');
+    expect(insightsHref('DE', 'why-ai-fails')).toBe('/de/insights/why-ai-fails/');
   });
 
   it('sends every external link out safely', () => {

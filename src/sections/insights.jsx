@@ -1,12 +1,13 @@
 import { useLang } from '../i18n.jsx';
+import { LANG_PATH } from '../config.js';
 import { Arrow, useReveal } from '../ui.jsx';
 import { getPreviews, uiFor } from '../insights/meta.js';
 
-/* Each article has its own prerendered URL (/insights/<id>/), which is what
-   search engines index; a #fragment is invisible to them. The reader's
-   language rides along as ?lang= for anything but English. */
+/* Each article has its own prerendered URL per language (/insights/<id>/,
+   /de/insights/<id>/ …), which is what search engines index; a #fragment
+   or ?lang= is invisible to them. */
 export const insightsHref = (lang, id) =>
-  `/insights/${id ? `${id}/` : ''}${lang && lang !== 'EN' ? `?lang=${lang}` : ''}`;
+  `${LANG_PATH[lang] ?? '/'}insights/${id ? `${id}/` : ''}`;
 
 export function InsightsTeaser() {
   const { lang } = useLang();

@@ -10,7 +10,8 @@
 
    Emits:
      /index.html, /de/, /es/, /fr/        homepage per language, with hreflang
-     /insights/, /insights/<id>/          index and one page per article
+     /insights/, /insights/<id>/          index and one page per article,
+     /de/insights/<id>/ …                 in every language
      /sitemap.xml                         every URL, with language alternates
      /llms.txt, /llms-full.txt            plain-text briefs for AI assistants
 
@@ -29,7 +30,7 @@ const SSR_DIR = join(ROOT, 'dist-ssr');
 
 const ssr = await import(pathToFileURL(join(SSR_DIR, 'entry-server.js')).href);
 const {
-  renderHome, renderInsights, STR, SEO, PROJECTS, PLATFORMS, SOCIALS,
+  renderHome, renderInsights, uiFor, STR, SEO, PROJECTS, PLATFORMS, SOCIALS,
   getArticles, LANG_PATH, OG_LOCALE, SITE_URL,
 } = ssr;
 
@@ -228,81 +229,109 @@ for (const lang of LANGS) {
   write(join(LANG_PATH[lang].slice(1), 'index.html'), html);
 }
 
-/* ── Insights: index and one page per article (English) ─────────────────── */
+/* ── Insights: index and one page per article, in every language ────────
+   The articles are fully translated, so each language gets its own URLs
+   (/insights/…, /de/insights/…) with hreflang between the translations,
+   rather than one English page that only switches language after load. */
 const insightsTemplate = readFileSync(join(DIST, 'insights', 'index.html'), 'utf8');
 const articles = getArticles('EN');
-const blogUrl = abs('/insights/');
+const insightsPath = (lang, id) => `${LANG_PATH[lang]}insights/${id ? `${id}/` : ''}`;
+const blogUrl = abs(insightsPath('EN'));
+const alternatesFor = (id) => ({
+  ...Object.fromEntries(LANGS.map((l) => [l.toLowerCase(), abs(insightsPath(l, id))])),
+  'x-default': abs(insightsPath('EN', id)),
+});
 
 const crumbs = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
 });
 
-const postLd = (a) => ({
-  '@type': 'BlogPosting',
-  '@id': `${abs(`/insights/${a.id}/`)}#article`,
-  headline: a.title,
-  description: a.deck,
-  url: abs(`/insights/${a.id}/`),
-  mainEntityOfPage: abs(`/insights/${a.id}/`),
-  datePublished: a.date,
-  dateModified: a.date,
-  inLanguage: 'en',
-  articleSection: a.tag,
-  timeRequired: `PT${a.readMins}M`,
-  image: OG_IMAGE,
-  author: { '@id': ORG_ID },
-  publisher: { '@id': ORG_ID },
-  isPartOf: { '@id': `${blogUrl}#blog` },
-});
+const postLd = (a, lang) => {
+  const url = abs(insightsPath(lang, a.id));
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: a.title,
+    description: a.deck,
+    url,
+    mainEntityOfPage: url,
+    datePublished: a.date,
+    dateModified: a.date,
+    inLanguage: lang.toLowerCase(),
+    articleSection: a.tag,
+    timeRequired: `PT${a.readMins}M`,
+    image: OG_IMAGE,
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': `${abs(insightsPath(lang))}#blog` },
+    ...(lang !== 'EN' ? { translationOfWork: { '@id': `${abs(insightsPath('EN', a.id))}#article` } } : {}),
+  };
+};
 
 const orgRef = { '@type': 'Organization', '@id': ORG_ID, name: 'a-niche', url: `${SITE_URL}/`, logo: `${SITE_URL}/favicon.svg` };
+const homeCrumb = (lang) => ['a-niche', abs(LANG_PATH[lang])];
+let insightsPages = 0;
 
-{
+for (const lang of LANGS) {
+  const ui = uiFor(lang);
+  const list = getArticles(lang);
+  const indexUrl = abs(insightsPath(lang));
+
   const head = headBlock({
-    title: 'Insights · Why AI projects fail and what a head start buys · a-niche',
-    description: 'Field notes from shipping AI into production: why most companies get no results from AI, and the compounding cost of being late to it. Written by the a-niche studio.',
-    canonical: blogUrl,
-    lang: 'EN',
+    title: lang === 'EN'
+      ? 'Insights · Why AI projects fail and what a head start buys · a-niche'
+      : `Insights · ${ui.kicker} · a-niche`,
+    description: lang === 'EN'
+      ? 'Field notes from shipping AI into production: why most companies get no results from AI, and the compounding cost of being late to it. Written by the a-niche studio.'
+      : ui.intro,
+    canonical: indexUrl,
+    lang,
+    alternates: alternatesFor(null),
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         orgRef,
         {
           '@type': 'Blog',
-          '@id': `${blogUrl}#blog`,
+          '@id': `${indexUrl}#blog`,
           name: 'a-niche Insights',
-          url: blogUrl,
-          description: 'Field notes from building and running AI in production.',
+          url: indexUrl,
+          description: ui.intro,
+          inLanguage: lang.toLowerCase(),
           publisher: { '@id': ORG_ID },
-          blogPost: articles.map(postLd),
+          blogPost: list.map((a) => postLd(a, lang)),
         },
-        crumbs([['a-niche', `${SITE_URL}/`], ['Insights', blogUrl]]),
+        crumbs([homeCrumb(lang), ['Insights', indexUrl]]),
       ],
     },
   });
-  write('insights/index.html', fill(insightsTemplate, { lang: 'EN', head, body: renderInsights('EN') }));
-}
+  write(join(insightsPath(lang).slice(1), 'index.html'), fill(insightsTemplate, { lang, head, body: renderInsights(lang) }));
+  insightsPages += 1;
 
-for (const a of articles) {
-  const url = abs(`/insights/${a.id}/`);
-  const head = headBlock({
-    title: `${a.title} · a-niche`,
-    description: a.deck,
-    canonical: url,
-    lang: 'EN',
-    ogType: 'article',
-    extra: `    <meta property="article:published_time" content="${a.date}" />\n    <meta property="article:section" content="${esc(a.tag)}" />\n`,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        orgRef,
-        { ...postLd(a), wordCount: a.blocks.map((b) => [].concat(b.v).join(' ')).join(' ').split(/\s+/).length },
-        crumbs([['a-niche', `${SITE_URL}/`], ['Insights', blogUrl], [a.title, url]]),
-      ],
-    },
-  });
-  write(`insights/${a.id}/index.html`, fill(insightsTemplate, { lang: 'EN', head, body: renderInsights('EN', a.id) }));
+  for (const a of list) {
+    const url = abs(insightsPath(lang, a.id));
+    const words = a.blocks.map((b) => [].concat(b.v).join(' ')).join(' ').split(/\s+/).length;
+    const articleHead = headBlock({
+      title: `${a.title} · a-niche`,
+      description: a.deck,
+      canonical: url,
+      lang,
+      ogType: 'article',
+      alternates: alternatesFor(a.id),
+      extra: `    <meta property="article:published_time" content="${a.date}" />\n    <meta property="article:section" content="${esc(a.tag)}" />\n`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgRef,
+          { ...postLd(a, lang), wordCount: words },
+          crumbs([homeCrumb(lang), ['Insights', indexUrl], [a.title, url]]),
+        ],
+      },
+    });
+    write(join(insightsPath(lang, a.id).slice(1), 'index.html'), fill(insightsTemplate, { lang, head: articleHead, body: renderInsights(lang, a.id) }));
+    insightsPages += 1;
+  }
 }
 
 /* ── sitemap.xml ────────────────────────────────────────────────────────── */
@@ -311,8 +340,13 @@ const altLinks = Object.entries(homeAlternates)
   .join('\n');
 const urls = [
   ...LANGS.map((l) => ({ loc: abs(LANG_PATH[l]), lastmod: BUILD_DATE, priority: l === 'EN' ? '1.0' : '0.9', alts: altLinks })),
-  { loc: blogUrl, lastmod: articles.map((a) => a.date).sort().at(-1), priority: '0.8' },
-  ...articles.map((a) => ({ loc: abs(`/insights/${a.id}/`), lastmod: a.date, priority: '0.8' })),
+  ...[null, ...articles.map((a) => a.id)].flatMap((id) => {
+    const alts = Object.entries(alternatesFor(id))
+      .map(([l, href]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`)
+      .join('\n');
+    const lastmod = id ? articles.find((a) => a.id === id).date : articles.map((a) => a.date).sort().at(-1);
+    return LANGS.map((l) => ({ loc: abs(insightsPath(l, id)), lastmod, priority: '0.8', alts }));
+  }),
   { loc: abs('/labs/journal/'), priority: '0.4' },
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -354,7 +388,8 @@ ${SEO.EN.faq.map((x) => `### ${x.q}\n${x.a}`).join('\n\n')}
 - [Home](${abs('/')}): services, work, live voice and ops agent demos, contact
 - [Deutsch](${abs('/de/')}), [Español](${abs('/es/')}), [Français](${abs('/fr/')})
 - [Insights](${blogUrl}): field notes from shipping AI into production
-${articles.map((a) => `- [${a.title}](${abs(`/insights/${a.id}/`)}): ${a.deck}`).join('\n')}
+${articles.map((a) => `- [${a.title}](${abs(insightsPath('EN', a.id))}): ${a.deck}`).join('\n')}
+- Insights in [Deutsch](${abs('/de/insights/')}), [Español](${abs('/es/insights/')}), [Français](${abs('/fr/insights/')})
 - [Full text for language models](${abs('/llms-full.txt')})
 
 ## Contact
@@ -377,7 +412,7 @@ const full = `${llms}
 
 ${articles.map((a) => `# ${a.title}
 
-Published ${a.date} by a-niche · ${a.readMins} min read · ${abs(`/insights/${a.id}/`)}
+Published ${a.date} by a-niche · ${a.readMins} min read · ${abs(insightsPath('EN', a.id))}
 
 ${a.deck}
 
@@ -385,4 +420,4 @@ ${a.blocks.map(blockText).join('\n')}`).join('\n---\n\n')}`;
 write('llms-full.txt', full);
 
 rmSync(SSR_DIR, { recursive: true, force: true });
-console.log(`prerender: ${LANGS.length} home pages, ${articles.length + 1} insights pages, sitemap, llms.txt`);
+console.log(`prerender: ${LANGS.length} home pages, ${insightsPages} insights pages, sitemap, llms.txt`);

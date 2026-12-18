@@ -71,8 +71,11 @@ describe('insights reader', () => {
   it('carries the reader language back to the homepage links', () => {
     localStorage.setItem('lang', 'DE');
     const { container } = mount();
-    const home = container.querySelector('a[href*="lang="]');
-    expect(home.getAttribute('href')).toContain('lang=DE');
+    /* Home in German is the prerendered /de/ page, and the article links
+       stay inside the German insights. */
+    const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/de/');
+    expect(hrefs).toContain(`/de/insights/${ARTICLE_IDS[0]}/`);
   });
 
   it('offers the other article as a next read', () => {

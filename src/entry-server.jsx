@@ -23,7 +23,8 @@ export function renderHome(lang) {
 export function renderInsights(lang, articleId = null) {
   setHydrating(true);
   const real = globalThis.window;
-  globalThis.window = { location: { pathname: articleId ? `/insights/${articleId}/` : '/insights/', hash: '', search: '' } };
+  const prefix = lang === 'EN' ? '' : `/${lang.toLowerCase()}`;
+  globalThis.window = { location: { pathname: `${prefix}/insights/${articleId ? `${articleId}/` : ''}`, hash: '', search: '' } };
   try {
     return renderToString(withLang(lang, <Insights />));
   } finally {
@@ -35,5 +36,5 @@ export function renderInsights(lang, articleId = null) {
 export { STR } from './i18n.jsx';
 export { SEO } from './seo.js';
 export { PROJECTS, PLATFORMS, SOCIALS } from './data.js';
-export { getArticles, getArticle, ARTICLE_IDS } from './insights/articles.js';
+export { getArticles, getArticle, ARTICLE_IDS, uiFor } from './insights/articles.js';
 export { LANG_PATH, OG_LOCALE, SITE_URL } from './config.js';
