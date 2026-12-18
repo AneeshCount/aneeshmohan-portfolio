@@ -44,16 +44,121 @@
     <loc>https://a-niche.com/insights/</loc>
     <lastmod>2026-07-24</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/de/insights/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/es/insights/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/fr/insights/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/" />
   </url>
   <url>
     <loc>https://a-niche.com/insights/why-ai-fails/</loc>
     <lastmod>2026-07-20</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/why-ai-fails/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/de/insights/why-ai-fails/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/why-ai-fails/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/es/insights/why-ai-fails/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/why-ai-fails/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/fr/insights/why-ai-fails/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/why-ai-fails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/why-ai-fails/" />
   </url>
   <url>
     <loc>https://a-niche.com/insights/ai-advantage/</loc>
     <lastmod>2026-07-24</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/ai-advantage/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/de/insights/ai-advantage/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/ai-advantage/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/es/insights/ai-advantage/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/ai-advantage/" />
+  </url>
+  <url>
+    <loc>https://a-niche.com/fr/insights/ai-advantage/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-niche.com/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://a-niche.com/de/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://a-niche.com/es/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://a-niche.com/fr/insights/ai-advantage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a-niche.com/insights/ai-advantage/" />
   </url>
   <url>
     <loc>https://a-niche.com/labs/journal/</loc>

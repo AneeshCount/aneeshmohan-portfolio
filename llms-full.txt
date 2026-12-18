@@ -69,6 +69,7 @@ Yes. Production voice agents can answer and call in most major languages, and th
 - [Insights](https://a-niche.com/insights/): field notes from shipping AI into production
 - [Why most companies get nothing back from AI](https://a-niche.com/insights/why-ai-fails/): Model quality stopped being the bottleneck a while ago. Here are the six reasons the pilot never turned into a line on the P&L, and what the projects that pay for themselves do differently.
 - [The compounding cost of being late to AI](https://a-niche.com/insights/ai-advantage/): Being ahead is not about buying the newest model. It is about the two years of process, data and fluency that your competitor cannot buy later at any price.
+- Insights in [Deutsch](https://a-niche.com/de/insights/), [Español](https://a-niche.com/es/insights/), [Français](https://a-niche.com/fr/insights/)
 - [Full text for language models](https://a-niche.com/llms-full.txt)
 
 ## Contact
