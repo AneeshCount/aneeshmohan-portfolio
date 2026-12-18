@@ -16,6 +16,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         insights: resolve(__dirname, 'insights/index.html'),
         journal: resolve(__dirname, 'labs/journal/index.html'),
+        budgeter: resolve(__dirname, 'labs/budgeter/index.html'),
       },
     },
   },

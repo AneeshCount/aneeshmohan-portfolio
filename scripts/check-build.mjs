@@ -41,6 +41,7 @@ const PAGES = [
     })),
   ]),
   { path: 'labs/journal/index.html' },
+  { path: 'labs/budgeter/index.html' },
 ];
 
 const failures = [];
