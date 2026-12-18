@@ -22,7 +22,7 @@ export const ORBIT_DWELL_MS = 5000;
 
 /* Labs cards, index-aligned with `s.labs.items`. null means "not live yet",
    which is what renders the "in the lab" badge instead of a link. */
-export const LAB_LINKS = ['/labs/journal/', '/labs/budgeter/', null, null];
+export const LAB_LINKS = ['/labs/journal/', '/labs/budgeter/', '/labs/gifting/', '/labs/blindr/', null];
 
 /* Form relay: Web3Forms (https://web3forms.com). The access key is public by
    design; it maps to the studio inbox without exposing the address anywhere

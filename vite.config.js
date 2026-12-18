@@ -17,6 +17,8 @@ export default defineConfig({
         insights: resolve(__dirname, 'insights/index.html'),
         journal: resolve(__dirname, 'labs/journal/index.html'),
         budgeter: resolve(__dirname, 'labs/budgeter/index.html'),
+        gifting: resolve(__dirname, 'labs/gifting/index.html'),
+        blindr: resolve(__dirname, 'labs/blindr/index.html'),
       },
     },
   },

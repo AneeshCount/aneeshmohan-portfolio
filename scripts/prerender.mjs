@@ -349,6 +349,8 @@ const urls = [
   }),
   { loc: abs('/labs/journal/'), priority: '0.4' },
   { loc: abs('/labs/budgeter/'), priority: '0.5' },
+  { loc: abs('/labs/gifting/'), priority: '0.5' },
+  { loc: abs('/labs/blindr/'), priority: '0.5' },
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -391,7 +393,7 @@ ${SEO.EN.faq.map((x) => `### ${x.q}\n${x.a}`).join('\n\n')}
 - [Insights](${blogUrl}): field notes from shipping AI into production
 ${articles.map((a) => `- [${a.title}](${abs(insightsPath('EN', a.id))}): ${a.deck}`).join('\n')}
 - Insights in [Deutsch](${abs('/de/insights/')}), [Español](${abs('/es/insights/')}), [Français](${abs('/fr/insights/')})
-- Live labs: [Voice Journal](${abs('/labs/journal/')}), [AI Budgeter](${abs('/labs/budgeter/')})
+- Live labs: [Voice Journal](${abs('/labs/journal/')}), [AI Budgeter](${abs('/labs/budgeter/')}), [GiftingAI](${abs('/labs/gifting/')}), [Blindr](${abs('/labs/blindr/')})
 - [Full text for language models](${abs('/llms-full.txt')})
 
 ## Contact

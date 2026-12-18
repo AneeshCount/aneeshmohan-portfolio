@@ -17,6 +17,9 @@ export default {
   content: ['./index.html', './labs/**/*.{html,js,jsx}', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      /* Hairline dividers (border-hair/8): not on Tailwind's default scale,
+         and an unknown step silently falls back to a bright default border. */
+      opacity: { 8: '0.08' },
       colors: {
         ink: token('--c-bg'),        // canvas
         panel: token('--c-panel'),   // raised surface, opaque

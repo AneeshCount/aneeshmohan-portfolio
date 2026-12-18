@@ -313,7 +313,7 @@ export function AgentConsole() {
             {S.curve !== 'none' && (
               <button onClick={throwCurve} disabled={S.curve !== 'ready'}
                 className={`shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] rounded-full px-4 py-2 border transition ${
-                  S.curve === 'ready' ? 'border-gold/50 text-gold hover:bg-gold/10' : 'border-hair/12 text-muted/60'
+                  S.curve === 'ready' ? 'border-gold/50 text-gold hover:bg-gold/10' : 'border-hair/10 text-muted/60'
                 }`}>
                 {S.curve === 'ready' ? `⚡ ${O.curveball}: ${scen.curveball.label}` : S.curve === 'thrown' ? O.incoming : O.adapted}
               </button>

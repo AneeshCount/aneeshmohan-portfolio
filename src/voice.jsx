@@ -346,7 +346,7 @@ export function VoiceAgent({ onOps }) {
         </div>
         {synthOK && (
           <button onClick={toggleSound}
-            className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] rounded-full px-3.5 py-2 border border-hair/12 text-muted hover:text-ivory hover:border-hair/40 transition">
+            className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] rounded-full px-3.5 py-2 border border-hair/10 text-muted hover:text-ivory hover:border-hair/40 transition">
             {S.sound ? V.soundOn : V.muted}
           </button>
         )}
@@ -363,7 +363,7 @@ export function VoiceAgent({ onOps }) {
                 <button onClick={bargeIn} disabled={!S.armed}
                   title={S.armed ? '' : scen.bargeHint}
                   className={`font-mono text-[10px] uppercase tracking-[0.16em] rounded-full px-3.5 py-1.5 border transition ${
-                    S.armed ? 'border-gold/60 text-gold hover:bg-gold/10' : 'border-hair/12 text-muted/50'
+                    S.armed ? 'border-gold/60 text-gold hover:bg-gold/10' : 'border-hair/10 text-muted/50'
                   }`} style={S.armed ? { animation: 'pulse2 1.6s infinite' } : undefined}>
                   {S.barge === 'used' ? V.handled : S.armed ? `⚡ ${V.interrupt}: ${scen.bargeLabel}` : `⚡ ${scen.bargeLabel} · ${V.soon}`}
                 </button>

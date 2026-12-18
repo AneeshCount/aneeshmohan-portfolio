@@ -174,7 +174,7 @@ export function Orbit({ items, active, onSelect, panelId, label, children }) {
               className={`snap-center shrink-0 rounded-full border font-mono text-[10px] uppercase tracking-[0.14em] px-4 py-2.5 tactile ${
                 i === active
                   ? 'border-accent/60 bg-accent/10 text-ivory'
-                  : 'border-hair/12 text-muted'
+                  : 'border-hair/10 text-muted'
               }`}
             >
               {item.label}
@@ -224,7 +224,7 @@ export function Orbit({ items, active, onSelect, panelId, label, children }) {
               className={`absolute left-0 top-0 whitespace-nowrap rounded-full border font-mono uppercase tracking-[0.14em] tactile ${
                 on
                   ? 'border-accent/60 bg-accent/10 text-ivory text-[11px] px-5 py-2.5'
-                  : 'border-hair/12 text-muted text-[10px] px-4 py-2 hover:border-accent/40 hover:text-ivory'
+                  : 'border-hair/10 text-muted text-[10px] px-4 py-2 hover:border-accent/40 hover:text-ivory'
               }`}
               style={{
                 /* The -50% pair centres the pill on its computed point before
