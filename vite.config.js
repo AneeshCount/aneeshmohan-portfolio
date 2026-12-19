@@ -19,6 +19,7 @@ export default defineConfig({
         budgeter: resolve(__dirname, 'labs/budgeter/index.html'),
         gifting: resolve(__dirname, 'labs/gifting/index.html'),
         blindr: resolve(__dirname, 'labs/blindr/index.html'),
+        a2aSales: resolve(__dirname, 'labs/a2a-sales/index.html'),
       },
     },
   },

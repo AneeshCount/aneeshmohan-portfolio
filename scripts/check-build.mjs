@@ -44,6 +44,7 @@ const PAGES = [
   { path: 'labs/budgeter/index.html' },
   { path: 'labs/gifting/index.html' },
   { path: 'labs/blindr/index.html' },
+  { path: 'labs/a2a-sales/index.html' },
 ];
 
 const failures = [];
